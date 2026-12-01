@@ -31,10 +31,14 @@ jobs:
           const script = html.match(/<script>([\s\S]*?)<\/script>/);
           if(!script) throw Error("Missing reveal script");
           new Function(script[1]); // parse without executing browser-only code
-          if((html.match(/<canvas aria-hidden="true"><\/canvas>/g)||[]).length!==2) throw Error("Missing frosted canvases");
+          if((html.match(/<canvas aria-hidden="true"><\/canvas>/g)||[]).length!==1) throw Error("December must have one active frost canvas");
           if(!html.includes('globalCompositeOperation="destination-out"')) throw Error("Reveal must erase along the pointer path");
-          if(!html.includes("--dec-pic:url(")||!html.includes("--jan-pic:url(")) throw Error("Missing embedded artwork");
-          console.log("Artwork, reveal script, and swipe canvases verified");
+          if(!html.includes('>=0.80')) throw Error("Frost must reveal at 80% cleared");
+          if(!html.includes("--dec-pic:url(")) throw Error("Missing December artwork");
+          if(html.includes("--jan-pic:url(")||html.includes("Aimi Kobayashi")) throw Error("January surprise must not be present in published HTML");
+          if((html.match(/class="month locked"/g)||[]).length!==11) throw Error("Exactly eleven month cards must be locked");
+          if(!html.includes('id="month-january" aria-label="January locked"')) throw Error("January direct link must be locked");
+          console.log("December artwork, 80% swipe threshold, January privacy, and 11 locked cards verified");
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
