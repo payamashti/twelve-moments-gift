@@ -46,6 +46,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub Actions can briefly report no artifact immediately after upload.
+      # Give the artifact API time to index it before requesting Pages deployment.
+      - name: Wait for artifact indexing
+        run: sleep 15
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
