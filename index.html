@@ -59,7 +59,8 @@
         revealStatuses.add(month);
         saveRedeemed();
         refreshCards();
-        history.replaceState(null,"","#month-"+month);
+        // Change the hash via navigation so :target modals activate reliably on mobile Safari.
+        location.replace("#month-"+month);
         return;
       }
       history.replaceState(null,"","#months");
