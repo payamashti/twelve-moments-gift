@@ -23,6 +23,19 @@ jobs:
     steps:
       - name: Check out files
         uses: actions/checkout@v4
+      - name: Verify embedded artwork and reveal script
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html","utf8");
+          const script = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+          if(!script) throw Error("Missing reveal script");
+          new Function(script[1]); // parse without executing browser-only code
+          if((html.match(/<canvas aria-hidden="true"><\\/canvas>/g)||[]).length!==2) throw Error("Missing frosted canvases");
+          if(!html.includes('globalCompositeOperation="destination-out"')) throw Error("Reveal must erase along the pointer path");
+          if(!html.includes("--dec-pic:url(")||!html.includes("--jan-pic:url(")) throw Error("Missing embedded artwork");
+          console.log("Artwork, reveal script, and swipe canvases verified");
+          NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
