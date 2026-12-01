@@ -40,6 +40,13 @@
         label.textContent=permitted?(month==="december"?"TAP TO REVEAL":"JAR OPENED"):"LOCKED";
       }
       if(label)card.setAttribute("aria-label",(permitted?"Open ":"Locked ")+month);
+      if(month!=="december"){
+        const panel=document.getElementById("month-"+month);
+        const message=panel?.querySelector(".locked-panel p");
+        const symbol=panel?.querySelector(".locked-panel .padlock.large");
+        if(message)message.textContent=permitted?"You've opened this jar. Your surprise will appear here when it's ready.":"This month is still a mystery. Open its jar to begin.";
+        if(symbol)symbol.textContent=permitted?"🔓":"🔒";
+      }
     }
   }
   refreshCards();
