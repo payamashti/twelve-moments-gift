@@ -36,7 +36,7 @@ jobs:
             if(!html.includes('id="month-'+month+'"')) throw Error("Missing "+month+" invitation route");
             if(!html.includes('--'+month.slice(0,3)+'-pic:url(')) throw Error("Missing "+month+" artwork");
           }
-          if((html.match(/<canvas aria-hidden="true"><\\/canvas>/g)||[]).length!==3) throw Error("Expected three swipe canvases");
+          if(html.split('<canvas aria-hidden="true"></canvas>').length!==4) throw Error("Expected three swipe canvases");
           if(!html.includes("destination-out")) throw Error("Wiping must clear pixels under the finger");
           if(!html.includes('>=.8')&&!html.includes('>=0.80')) throw Error("Wipe threshold must be 80%");
           for(const code of ["YbzwV8Xa3uJW","K4hCbV2Sh9KD","cf72ykEHxi9S"]){
