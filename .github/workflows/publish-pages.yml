@@ -31,14 +31,18 @@ jobs:
           const script = html.match(/<script>([\s\S]*?)<\/script>/);
           if(!script) throw Error("Missing reveal script");
           new Function(script[1]); // parse without executing browser-only code
-          if((html.match(/<canvas aria-hidden="true"><\/canvas>/g)||[]).length!==1) throw Error("December must have one active frost canvas");
-          if(!html.includes('globalCompositeOperation="destination-out"')) throw Error("Reveal must erase along the pointer path");
-          if(!html.includes('>=0.80')) throw Error("Frost must reveal at 80% cleared");
-          if(!html.includes("--dec-pic:url(")) throw Error("Missing December artwork");
-          if(html.includes("--jan-pic:url(")||html.includes("Aimi Kobayashi")) throw Error("January surprise must not be present in published HTML");
-          if((html.match(/class="month locked"/g)||[]).length!==11) throw Error("Exactly eleven month cards must be locked");
-          if(!html.includes('id="month-january" aria-label="January locked"')) throw Error("January direct link must be locked");
-          console.log("December artwork, 80% swipe threshold, January privacy, and 11 locked cards verified");
+          for(const month of ["december","january","february"]){
+            if(!html.includes('data-veil="'+month+'"')) throw Error("Missing "+month+" wipe layer");
+            if(!html.includes('id="month-'+month+'"')) throw Error("Missing "+month+" invitation route");
+            if(!html.includes('--'+month.slice(0,3)+'-pic:url(')) throw Error("Missing "+month+" artwork");
+          }
+          if((html.match(/<canvas aria-hidden="true"><\\/canvas>/g)||[]).length!==3) throw Error("Expected three swipe canvases");
+          if(!html.includes("destination-out")) throw Error("Wiping must clear pixels under the finger");
+          if(!html.includes('>=.8')&&!html.includes('>=0.80')) throw Error("Wipe threshold must be 80%");
+          for(const code of ["YbzwV8Xa3uJW","K4hCbV2Sh9KD","cf72ykEHxi9S"]){
+            if(!html.includes(code)) throw Error("An existing printed QR link would break");
+          }
+          console.log("Three swipe experiences and permanent QR codes verified");
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
